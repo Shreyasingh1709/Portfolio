@@ -1,0 +1,401 @@
+
+/* =============================================
+   ABOUT SECTION
+   ============================================= */
+
+.about-section {
+    width: 100%;
+   
+    scroll-margin-top: 80px;
+    box-sizing: border-box;
+}
+
+.about-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(25px, 5vw, 70px);
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 8%;
+    box-sizing: border-box;
+}
+
+/* =============================================
+   HEX PROFILE IMAGE
+   ============================================= */
+
+.about-wrapper .hex-profile {
+    width: clamp(200px, 25vw, 300px);
+    aspect-ratio: 1;
+    height: auto;
+    flex-shrink: 0;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    clip-path: polygon(
+        25% 6%, 75% 6%, 100% 50%,
+        75% 94%, 25% 94%, 0% 50%
+    );
+
+    box-shadow:
+        0 0 32px 8px #fff,
+        0 0 64px 16px #00ffe7,
+        0 0 8px 2px #fff;
+
+    z-index: 2;
+    transition: width 0.3s, box-shadow 0.3s;
+}
+
+.about-wrapper .hex-profile::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+
+    clip-path: polygon(
+        25% 6%, 75% 6%, 100% 50%,
+        75% 94%, 25% 94%, 0% 50%
+    );
+
+    background: linear-gradient(45deg, #00ffe7, #00b3ff);
+
+    box-shadow:
+        0 0 40px 10px #00ffe7,
+        0 0 80px 20px #00b3ff;
+
+    z-index: 0;
+    animation: neon-glow 1.5s infinite alternate;
+}
+
+.about-wrapper .hex-profile img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+
+    clip-path: polygon(
+        25% 6%, 75% 6%, 100% 50%,
+        75% 94%, 25% 94%, 0% 50%
+    );
+
+    position: relative;
+    z-index: 1;
+    background: #111a22;
+}
+
+/* =============================================
+   IMAGE HOVER EFFECT
+   ============================================= */
+
+@media (hover: hover) and (min-width: 901px) {
+    .about-wrapper .hex-profile:hover {
+        width: min(340px, 28vw);
+
+        box-shadow:
+            0 0 64px 16px #fff,
+            0 0 128px 32px #00ffe7,
+            0 0 32px 8px #ff00c8;
+    }
+
+    .about-wrapper .hex-profile:hover::before {
+        background: linear-gradient(45deg, #ff00c8, #00ffe7);
+
+        box-shadow:
+            0 0 60px 20px #ff00c8,
+            0 0 100px 30px #00ffe7;
+    }
+}
+
+/* =============================================
+   NEON GLOW ANIMATION
+   ============================================= */
+
+@keyframes neon-glow {
+    0% {
+        box-shadow: 0 0 32px #00ffe7, 0 0 8px #00b3ff;
+    }
+
+    50% {
+        box-shadow: 0 0 32px #00b3ff, 0 0 8px #00ffe7;
+    }
+
+    100% {
+        box-shadow: 0 0 32px #00ffe7, 0 0 8px #00b3ff;
+    }
+}
+
+/* =============================================
+   ABOUT CONTENT
+   ============================================= */
+
+.about-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 600px;
+
+    padding: 0 10px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-content h2 {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.about-content h2 .section-main {
+    margin-right: 8px;
+    color: rgb(4, 232, 229);
+}
+
+.about-content h2 .accent {
+    color: var(--text-accent);
+}
+
+.about-content p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* =============================================
+   ABOUT INTRO
+   ============================================= */
+
+.about-intro {
+    width: 100%;
+    font-weight: 600;
+    color: var(--text-main);
+
+    background: rgba(9, 175, 184, 0.35);
+    border-left: 4px solid var(--text-accent);
+
+    padding: 24px 28px;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 16px rgba(0,255,231,0.08);
+
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+
+    transition: box-shadow 0.3s;
+}
+
+.about-intro:hover {
+    box-shadow:
+        0 0 12px rgba(49, 236, 217, 0.5),
+        0 0 30px rgba(49, 236, 217, 0.7);
+}
+
+/* =============================================
+   SOCIAL LINKS
+   ============================================= */
+
+.about-links {
+    margin-top: 18px;
+    margin-bottom: 18px;
+
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    width: 100%;
+}
+
+.about-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: rgb(8, 184, 184);
+    color: var(--text-accent);
+
+    border-radius: 20px;
+    padding: 10px 22px;
+
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+
+    box-shadow: 0 0 8px #00ffe733;
+
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.about-link-btn:hover {
+    background: var(--text-accent);
+    color: var(--bg-main);
+    box-shadow: 0 0 16px #00ffe7;
+}
+
+.about-link-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+}
+
+.social-icon-img {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+
+    object-fit: contain;
+    border-radius: 6px;
+
+    background: #23243a;
+    box-shadow: 0 0 4px #00ffe733;
+}
+
+/* =============================================
+   TABLET RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 900px) {
+    .about-wrapper {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 35px;
+        padding: 30px 6%;
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: 700px;
+    }
+
+    .about-wrapper .hex-profile {
+        width: 250px;
+    }
+}
+
+/* =============================================
+   MOBILE RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 600px) {
+    .about-section {
+        padding: 30px 0;
+    }
+
+    .about-wrapper {
+        gap: 25px;
+        padding: 20px 16px;
+    }
+
+    .about-wrapper .hex-profile {
+        width: min(230px, 65vw);
+    }
+
+    .about-content {
+        padding: 0;
+    }
+
+    .about-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-intro {
+        padding: 18px 16px;
+        font-size: 0.92rem;
+        line-height: 1.65;
+        text-align: left;
+    }
+
+    .about-links {
+        gap: 12px;
+    }
+
+    .about-link-btn {
+        padding: 9px 15px;
+        font-size: 0.9rem;
+    }
+
+    .social-icon-img {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        min-height: 24px;
+    }
+}
+
+/* =============================================
+   VERY SMALL MOBILE
+   ============================================= */
+
+@media (max-width: 360px) {
+    .about-wrapper {
+        padding: 15px 12px;
+    }
+
+    .about-wrapper .hex-profile {
+        width: 180px;
+    }
+
+    .about-intro {
+        padding: 15px 12px;
+        font-size: 0.86rem;
+    }
+
+    .about-link-btn {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+}
+@media (max-width: 900px) {
+  .about-wrapper .hex-profile {
+    display: none;
+  }
+}
+
+/* =============================================
+   ABOUT SECTION - LIGHT MODE
+   ============================================= */
+
+:host-context([data-theme="light"]) .about-content h2 {
+    color: #203746;
+}
+
+:host-context([data-theme="light"]) .about-content h2 .section-main {
+    color: #008C95;
+}
+
+:host-context([data-theme="light"]) .about-content h2 .accent {
+    color: #006C70;
+}
+
+:host-context([data-theme="light"]) .about-intro {
+    color: #203746;
+    background: rgba(255, 255, 255, 0.85);
+    border-left-color: #008C95;
+    box-shadow: 0 2px 16px rgba(0, 100, 110, 0.10);
+}
+
+:host-context([data-theme="light"]) .about-link-btn {
+    background: #D9F3F2;
+    color: #006C70;
+    box-shadow: 0 0 8px rgba(0, 140, 149, 0.15);
+}
+
+:host-context([data-theme="light"]) .about-link-btn:hover {
+    background: #008C95;
+    color: #FFFFFF;
+}
+
+:host-context([data-theme="light"]) .social-icon-img {
+    background: #FFFFFF;
+    box-shadow: 0 0 4px rgba(0, 140, 149, 0.2);
+}

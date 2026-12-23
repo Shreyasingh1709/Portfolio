@@ -1,0 +1,199 @@
+
+/* =============================================
+   PROJECTS SECTION
+   ============================================= */
+
+.portfolio-section {
+    width: 100%;
+    
+    scroll-margin-top: 80px;
+    box-sizing: border-box;
+}
+
+.portfolio-section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 800;
+    margin-bottom: 32px;
+    color: #fff;
+}
+
+/* Heading colors and spacing */
+
+.portfolio-section h2 .section-main {
+    color: rgb(8, 229, 225);
+    margin-right: 8px;
+}
+
+.portfolio-section h2 .accent {
+    color: var(--text-accent);
+}
+
+/* =============================================
+   PROJECT GALLERY
+   ============================================= */
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0 auto 32px;
+    width: 100%;
+    max-width: 1200px;
+    color: #d9f4f2;
+}
+
+/* =============================================
+   PROJECT CARDS
+   ============================================= */
+
+.service-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    box-shadow: 0 0 16px #00ffe7;
+    padding: 32px 24px;
+    color: var(--text-main);
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    overflow: visible;
+    transition: box-shadow 0.3s, transform 0.3s;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    min-height: 200px;
+}
+
+/* Project card hover */
+
+.service-card.project-card:hover {
+    box-shadow: 0 0 32px 8px #00ffe7,
+                0 0 64px 16px #00ffe7;
+    transform: translateY(-8px) scale(1.04);
+    z-index: 10;
+}
+
+/* =============================================
+   PROJECT TITLE
+   ============================================= */
+
+.project-title {
+    display: block;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--text-accent);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =============================================
+   PROJECT SUMMARY
+   ============================================= */
+
+.project-summary {
+    margin: 12px 0 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* =============================================
+   GITHUB ICON
+   ============================================= */
+
+.project-card .github-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+    transition: filter 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+
+.project-card:hover .github-icon {
+    filter: drop-shadow(0 0 6px #00ffe7);
+    transform: scale(1.15);
+}
+
+/* =============================================
+   TABLET RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 900px) {
+    .portfolio-section {
+        padding: 45px 20px;
+    }
+
+    .project-gallery {
+        gap: 22px;
+    }
+
+    .project-card {
+        padding: 26px 20px;
+    }
+}
+
+/* =============================================
+   MOBILE RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 600px) {
+    .portfolio-section {
+        padding: 40px 12px;
+    }
+
+    .portfolio-section h2 {
+        margin-bottom: 25px;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-card {
+        min-height: 180px;
+        padding: 24px 18px;
+    }
+
+    .project-title {
+        font-size: 1rem;
+    }
+
+    .project-summary {
+        font-size: 0.9rem;
+        margin: 10px 0 16px;
+    }
+
+    /* Avoid large hover scaling on touch screens */
+    .service-card.project-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 20px #00ffe7;
+    }
+}
+
+/* =============================================
+   VERY SMALL MOBILE
+   ============================================= */
+
+@media (max-width: 360px) {
+    .portfolio-section {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .project-card {
+        padding: 20px 14px;
+    }
+
+    .project-summary {
+        font-size: 0.85rem;
+    }
+}

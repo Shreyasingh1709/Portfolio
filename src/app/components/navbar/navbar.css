@@ -1,0 +1,226 @@
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 2000;
+
+    background: rgba(28, 29, 50, 0.95);
+    box-shadow: 0 2px 16px rgba(0, 255, 231, 0.08);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+
+    padding: 0;
+    margin: 0;
+}
+
+.navbar ul li a {
+    display: block;
+    text-decoration: none;
+    color: white;
+
+    font-size: 17px;
+    padding: 11px 25px;
+    border-radius: 14px;
+
+    background: #23243a;
+    box-shadow: 0 0 12px #00ffe733;
+    border: 2px solid transparent;
+
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.navbar ul li a:hover {
+    color: #00ffe7cc;
+    background: var(--text-accent);
+    box-shadow: 0 0 24px #00ffe7cc;
+    border: 2px solid #00ffe7;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .navbar {
+        height: 65px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar ul li a {
+        font-size: 15px;
+        padding: 10px 16px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .navbar {
+        height: 60px;
+        padding: 0 8px;
+    }
+
+    .navbar ul {
+        width: 100%;
+        gap: 6px;
+        justify-content: space-evenly;
+    }
+
+    .navbar ul li a {
+        font-size: 13px;
+        padding: 9px 10px;
+        border-radius: 10px;
+        letter-spacing: 0;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .navbar ul {
+        gap: 3px;
+    }
+
+    .navbar ul li a {
+        font-size: 12px;
+        padding: 8px 7px;
+    }
+}
+
+/* Smooth section navigation */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+
+/* Theme Toggle Button */
+#theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 24px;
+  z-index: 2100;
+
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #00ffe7;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #23243a;
+  color: white;
+  font-size: 1.4rem;
+
+  cursor: pointer;
+  box-shadow: 0 0 16px #00ffe755;
+  transition: 0.3s ease;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 24px #00ffe7cc;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  #theme-toggle {
+    width: 40px;
+    height: 40px;
+    top: 12px;
+    right: 12px;
+    font-size: 1.2rem;
+  }
+
+  .navbar {
+    padding-right: 58px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #theme-toggle {
+    width: 34px;
+    height: 34px;
+    top: 13px;
+    right: 8px;
+    font-size: 1rem;
+  }
+
+  .navbar {
+    padding-right: 48px;
+  }
+
+  .navbar ul {
+    justify-content: flex-start;
+    gap: 3px;
+  }
+
+  .navbar ul li a {
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+}
+
+/* =============================================
+   NAVBAR - LIGHT MODE
+   ============================================= */
+
+/* Navbar background */
+
+:host-context([data-theme="light"]) .navbar {
+    background: rgba(237, 246, 250, 0.97);
+    box-shadow: 0 2px 16px rgba(0, 140, 149, 0.12);
+}
+
+/* Navigation links */
+
+:host-context([data-theme="light"]) .navbar ul li a {
+    background: #FFFFFF;
+    color: #203746;
+    box-shadow: 0 0 10px rgba(0, 140, 149, 0.12);
+    border-color: transparent;
+}
+
+/* Link hover */
+
+:host-context([data-theme="light"]) .navbar ul li a:hover {
+    background: #008C95;
+    color: #FFFFFF;
+    border-color: #008C95;
+    box-shadow: 0 0 20px rgba(0, 140, 149, 0.4);
+}
+
+/* Theme toggle */
+
+:host-context([data-theme="light"]) #theme-toggle {
+    background: #FFFFFF;
+    color: #203746;
+    border-color: #008C95;
+    box-shadow: 0 0 14px rgba(0, 140, 149, 0.2);
+}
+
+:host-context([data-theme="light"]) #theme-toggle:hover {
+    box-shadow: 0 0 24px rgba(0, 140, 149, 0.45);
+}

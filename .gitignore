@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Hugging Face secret token
+/backend/.env
+
+# Backend secrets and Python cache
+/src/backend/.env
+/src/backend/__pycache__/
+*.pyc/public/assets/Marksheet till yet_compressed.pdf

@@ -1,0 +1,140 @@
+
+/* =============================================
+   SKILLS SECTION
+   ============================================= */
+
+.skills-section {
+    width: 100%;
+    
+    scroll-margin-top: 80px;
+    text-align: center;
+}
+
+.skills-section h2 {
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    color: #fff;
+    margin-bottom: 35px;
+}
+
+.skills-section h2 .accent {
+    color: var(--text-accent);
+}
+
+/* Skills list layout */
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 950px;
+}
+
+/* Individual skill boxes */
+
+.skills-list li {
+    background: rgba(58, 223, 207, 0.3);
+    color: #d4fcf9;
+    border: 1px solid rgba(0, 255, 229, 1);
+    border-radius: 14px;
+    padding: 14px 24px;
+    min-width: 125px;
+    max-width: 100%;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(0, 255, 231, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+
+.skills-list li:hover {
+    background: rgba(0, 255, 231, 0.3);
+    color: #ffffff;
+    border-color: #00ffe7;
+    box-shadow: 0 0 12px #00ffe7, 0 0 25px rgba(0, 255, 231, 0.4);
+    transform: translateY(-5px);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .skills-section {
+        padding: 50px 20px;
+    }
+
+    .skills-list {
+        gap: 16px;
+    }
+
+    .skills-list li {
+        padding: 12px 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .skills-section {
+        padding: 40px 12px;
+    }
+
+    .skills-section h2 {
+        margin-bottom: 25px;
+    }
+
+    .skills-list {
+        gap: 12px;
+    }
+
+    .skills-list li {
+        padding: 11px 16px;
+        min-width: 105px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+    .skills-list {
+        gap: 10px;
+    }
+
+    .skills-list li {
+        padding: 10px 12px;
+        min-width: 95px;
+        font-size: 0.85rem;
+    }
+}
+/* =============================================
+   SKILLS SECTION - LIGHT MODE
+   ============================================= */
+
+:host-context([data-theme="light"]) .skills-section h2 {
+    color: #203746;
+}
+
+:host-context([data-theme="light"]) .skills-section h2 .accent {
+    color: #006C70;
+}
+
+:host-context([data-theme="light"]) .skills-list li {
+    background: rgba(217, 243, 242, 0.9);
+    color: #203746;
+    border-color: #008C95;
+    box-shadow: 0 0 10px rgba(0, 140, 149, 0.12);
+}
+
+:host-context([data-theme="light"]) .skills-list li:hover {
+    background: #008C95;
+    color: #FFFFFF;
+    border-color: #006C70;
+    box-shadow: 0 0 12px rgba(0, 140, 149, 0.4);
+}

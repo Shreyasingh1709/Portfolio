@@ -1,0 +1,88 @@
+
+<!-- QnA Assistant Toggle Button -->
+<div
+  id="qna-assistant-toggle"
+  title="Open QnA Assistant"
+  (click)="toggleChat()"
+>
+  <span class="qna-icon">🤖</span>
+</div>
+
+<!-- QnA Assistant Panel -->
+<div id="qna-assistant-panel" [class.open]="isOpen">
+
+  <!-- Header -->
+  <div class="qna-assistant-header">
+    <span>AI Assistant</span>
+    <button
+      id="qna-assistant-close"
+      title="Close"
+      (click)="toggleChat()"
+    >&times;</button>
+  </div>
+
+  <!-- Mode Selector -->
+  <div class="assistant-mode-selector">
+    <button
+      [class.active]="selectedMode === 'ai'"
+      [disabled]="isThinking"
+      (click)="changeMode('ai')"
+    >
+      ✨ Gemini AI
+    </button>
+
+    <button
+      [class.active]="selectedMode === 'function'"
+      [disabled]="isThinking"
+      (click)="changeMode('function')"
+    >
+      ⚡ Quick Assistant
+    </button>
+  </div>
+
+  <!-- Chat Messages -->
+  <div id="qna-chat-body" class="qna-assistant-chat-body">
+
+    @for (message of messages; track $index) {
+      <div
+        class="chat-message"
+        [class.user-message]="message.sender === 'user'"
+      >
+        {{ message.text }}
+      </div>
+    }
+
+    <!-- Thinking Indicator -->
+    @if (isThinking) {
+      <div class="thinking-indicator">
+        <span></span>
+        <span></span>
+        <span></span>
+        <small>AI is thinking...</small>
+      </div>
+    }
+
+  </div>
+
+  <!-- Input Row -->
+  <div class="qna-assistant-input-row">
+    <input
+      id="qna-chat-input"
+      type="text"
+      placeholder="Type your question..."
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      autocomplete="off"
+    />
+
+    <button
+      id="qna-chat-send"
+      title="Send"
+      [disabled]="isThinking"
+      (click)="sendMessage()"
+    >
+      &#9658;
+    </button>
+  </div>
+
+</div>

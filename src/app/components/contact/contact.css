@@ -1,0 +1,437 @@
+
+/* ==============================
+   CONTACT SECTION
+================================ */
+
+.contact-section {
+    width: 100%;
+   
+    scroll-margin-top: 80px;
+    box-sizing: border-box;
+}
+
+.contact-section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 35px;
+    color: var(--text-main);
+}
+
+.contact-section h2 .section-main {
+    color: #fff;
+    margin-right: 8px;
+}
+
+.contact-section h2 .accent {
+    margin-left: 5px;
+    color: rgb(7, 249, 237);
+}
+
+/* TWO COLUMN LAYOUT */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 30px;
+    width: 100%;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+/* LEFT AND RIGHT PANELS */
+
+.contact-left,
+.contact-right {
+    background: rgba(9, 227, 247, 0.4);
+    border: 1px solid rgba(0, 255, 231, 0.25);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 0 16px rgba(0, 255, 231, 0.12);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* PANEL HEADINGS */
+
+.contact-left h3,
+.contact-right h3 {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+/* INTRO TEXT */
+
+.form-intro,
+.contact-intro {
+    color: whitesmoke;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+/* INPUT FIELDS */
+
+.contact-form input,
+.contact-form textarea {
+    background: rgba(2, 63, 67, 0.4);
+    border: 1px solid rgba(0, 255, 231, 0.3);
+    border-radius: 8px;
+    color: rgb(236, 232, 232);
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-family: inherit;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--text-accent);
+    box-shadow: 0 0 10px rgba(0, 255, 231, 0.25);
+}
+
+/* MESSAGE BOX */
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* SEND BUTTON */
+
+.contact-form button {
+    align-self: center;
+    margin-top: 5px;
+}
+
+/* RIGHT CONTACT PANEL */
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+/* CONTACT LINKS */
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background: rgba(0, 255, 231, 0.4);
+    border: 1px solid rgba(0, 255, 231, 0.2);
+    border-radius: 12px;
+    color: var(--text-main);
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background 0.3s, box-shadow 0.3s,
+                border-color 0.3s, transform 0.3s;
+}
+
+.contact-info-item:hover {
+    background: rgba(0, 255, 231, 0.16);
+    border-color: var(--text-accent);
+    box-shadow: 0 0 16px rgba(0, 255, 231, 0.3);
+    transform: translateX(5px);
+}
+
+/* LINKEDIN IMAGE */
+
+.contact-info-item img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* PHONE AND WHATSAPP ICONS */
+
+.contact-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-accent);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.whatsapp-icon {
+    color: #25d366;
+}
+
+/* CONTACT TEXT */
+
+.contact-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-info-text span {
+    color: var(--text-accent);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.contact-info-text small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+/* ARROW */
+
+.contact-arrow {
+    color: var(--text-accent);
+    font-size: 1.3rem;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* BOTTOM NOTE */
+
+.contact-note {
+    margin-top: 25px;
+    color: rgb(228, 227, 227);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.contact-note span {
+    color: var(--text-accent);
+    margin-right: 6px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contact-left,
+    .contact-right {
+        padding: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 35px 10px;
+    }
+
+    .contact-section h2 {
+        margin-bottom: 25px;
+    }
+
+    .contact-left,
+    .contact-right {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .contact-left h3,
+    .contact-right h3 {
+        font-size: 1.2rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .contact-form {
+        gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 0.95rem;
+        padding: 12px;
+    }
+
+    .contact-form textarea {
+        min-height: 120px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+
+    .contact-info-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .contact-info-item img,
+    .contact-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .contact-info-text span {
+        font-size: 0.95rem;
+    }
+
+    .contact-info-text small {
+        font-size: 0.78rem;
+    }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .contact-section {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .contact-left,
+    .contact-right {
+        padding: 16px 12px;
+    }
+
+    .contact-info-item {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .contact-arrow {
+        font-size: 1.1rem;
+    }
+}
+/* CONTACT CARD TEXT - BLACK IN BOTH THEMES */
+
+.contact-info-item {
+    color: #111 !important;
+}
+
+.contact-info-text span {
+    color: #111 !important;
+}
+
+.contact-info-text small {
+    color: #222 !important;
+}
+
+.contact-arrow {
+    color: #111 !important;
+}
+
+/* Keep contact icons dark */
+.contact-icon {
+    color: #111;
+}
+
+.whatsapp-icon {
+    color: #111;
+}
+/* =============================================
+   CONTACT SECTION - LIGHT MODE
+   ============================================= */
+
+:host-context([data-theme="light"]) .contact-section h2 .section-main {
+    color: #203746;
+}
+
+:host-context([data-theme="light"]) .contact-section h2 .accent {
+    color: #006C70;
+}
+
+/* Contact panels */
+
+:host-context([data-theme="light"]) .contact-left,
+:host-context([data-theme="light"]) .contact-right {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 140, 149, 0.25);
+    box-shadow: 0 0 16px rgba(0, 140, 149, 0.12);
+}
+
+/* Panel headings */
+
+:host-context([data-theme="light"]) .contact-left h3,
+:host-context([data-theme="light"]) .contact-right h3 {
+    color: #203746;
+}
+
+/* Intro text */
+
+:host-context([data-theme="light"]) .form-intro,
+:host-context([data-theme="light"]) .contact-intro {
+    color: #526978;
+}
+
+/* Form fields */
+
+:host-context([data-theme="light"]) .contact-form input,
+:host-context([data-theme="light"]) .contact-form textarea {
+    background: #F4FAFB;
+    color: #203746;
+    border-color: rgba(0, 140, 149, 0.35);
+}
+
+:host-context([data-theme="light"]) .contact-form input::placeholder,
+:host-context([data-theme="light"]) .contact-form textarea::placeholder {
+    color: #71838D;
+}
+
+/* Contact cards */
+
+:host-context([data-theme="light"]) .contact-info-item {
+    background: #D9F3F2;
+    border-color: rgba(0, 140, 149, 0.25);
+}
+
+:host-context([data-theme="light"]) .contact-info-item:hover {
+    background: #C5EBE9;
+    border-color: #008C95;
+}
+
+/* Bottom note */
+
+:host-context([data-theme="light"]) .contact-note {
+    color: #526978;
+}
+
+:host-context([data-theme="light"]) .contact-note span {
+    color: #006C70;
+}
