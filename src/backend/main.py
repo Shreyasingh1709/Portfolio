@@ -15,7 +15,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:4200",
-        "https://YOUR-ANGULAR-PORTFOLIO-URL"
+        "https://portfolio-y4vu.onrender.com"
     ],
     allow_credentials=True,
     allow_methods=["*"],

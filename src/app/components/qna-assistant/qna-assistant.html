@@ -1,12 +1,14 @@
 
 <!-- QnA Assistant Toggle Button -->
-<div
-  id="qna-assistant-toggle"
-  title="Open QnA Assistant"
-  (click)="toggleChat()"
->
-  <span class="qna-icon">🤖</span>
-</div>
+@if (!isOpen) {
+  <div
+    id="qna-assistant-toggle"
+    title="Open QnA Assistant"
+    (click)="toggleChat()"
+  >
+    <span class="qna-icon">🤖</span>
+  </div>
+}
 
 <!-- QnA Assistant Panel -->
 <div id="qna-assistant-panel" [class.open]="isOpen">
