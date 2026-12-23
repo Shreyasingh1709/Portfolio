@@ -15,7 +15,7 @@ type AssistantMode = 'ai' | 'function';
 })
 export class QnaAssistant {
 
-  private apiUrl = 'http://127.0.0.1:8000/chat';
+  private apiUrl = 'https://portfolio-ai-backend-p5uy.onrender.com/chat';
 
   isOpen = false;
   isThinking = false;

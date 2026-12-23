@@ -13,7 +13,10 @@ app = FastAPI(title="Portfolio AI Assistant")
 # Allow Angular frontend requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=[
+        "http://localhost:4200",
+        "https://YOUR-ANGULAR-PORTFOLIO-URL"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
